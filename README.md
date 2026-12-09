@@ -2,7 +2,7 @@
 
 # BEENISH KASHIF
 
-### Computer Science Student · Aspiring Software Engineer
+### Computer Science Student
 
 **Building useful software with thoughtful interfaces, reliable backends, and real-world data.**
 

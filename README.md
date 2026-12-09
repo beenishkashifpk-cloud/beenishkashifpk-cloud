@@ -19,6 +19,14 @@
 
 ---
 
+<div align="center">
+
+<a href="https://github.com/beenishkashifpk-cloud">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=19&pause=1200&color=9B8CFF&center=true&vCenter=true&width=650&lines=Turning+ideas+into+working+software;Building+full-stack+and+data-driven+projects;Learning%2C+building%2C+and+improving+every+day" alt="Animated developer tagline" />
+</a>
+
+</div>
+
 ## About
 
 I'm a Computer Science student developing my skills in software engineering and full-stack development. I enjoy turning ideas into practical applications — from productivity tools and responsive websites to live data dashboards.
@@ -124,6 +132,41 @@ A project currently in development. The repository is being developed with Next.
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/main/github-analytics.svg" alt="GitHub analytics dashboard showing contribution activity, repository statistics and most-used languages" width="100%" />
+
+</div>
+
+## My engineering approach
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="25%">
+        <h3>01 · Understand</h3>
+        <sub>Start with the problem and the people using the product.</sub>
+      </td>
+      <td align="center" width="25%">
+        <h3>02 · Design</h3>
+        <sub>Break the idea into clear features and workable components.</sub>
+      </td>
+      <td align="center" width="25%">
+        <h3>03 · Build</h3>
+        <sub>Develop in small, connected steps instead of isolated pieces.</sub>
+      </td>
+      <td align="center" width="25%">
+        <h3>04 · Improve</h3>
+        <sub>Review behavior, fix gaps, and refine the experience.</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+## GitHub milestones
+
+<div align="center">
+
+<a href="https://github.com/ryo-ma/github-profile-trophy">
+  <img src="https://github-profile-trophy.vercel.app/?username=beenishkashifpk-cloud&theme=onestar&no-frame=true&no-bg=true&row=1&column=6" alt="GitHub profile achievement trophies" width="100%" />
+</a>
 
 </div>
 

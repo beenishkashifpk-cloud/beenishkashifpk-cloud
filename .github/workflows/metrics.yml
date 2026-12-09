@@ -15,7 +15,7 @@ jobs:
   github-metrics:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate GitHub metrics
+      - name: Generate premium GitHub analytics
         uses: lowlighter/metrics@v3.34
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -23,9 +23,48 @@ jobs:
           template: classic
           base: header, activity, community, repositories
           config_timezone: Asia/Karachi
+          config_display: large
+          config_padding: 12, 18
+
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+
           plugin_languages: yes
           plugin_languages_limit: 8
           plugin_languages_sections: most-used
           plugin_languages_details: percentage
           plugin_languages_colors: github
+
+          plugin_habits: yes
+          plugin_habits_days: 30
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_charts_type: graph
+
+          extras_css: |
+            body {
+              background: #0b1020 !important;
+              color: #e2e8f0 !important;
+            }
+            .items-wrapper {
+              background: linear-gradient(145deg, #0b1020 0%, #111b31 100%) !important;
+              border: 1px solid #263552 !important;
+              border-radius: 18px !important;
+              padding: 18px !important;
+              color: #e2e8f0 !important;
+            }
+            h1, h2, h3 {
+              color: #c4b5fd !important;
+            }
+            h2 {
+              font-weight: 700 !important;
+              letter-spacing: 0.3px !important;
+            }
+            .field {
+              color: #e2e8f0 !important;
+            }
+            a {
+              color: #a78bfa !important;
+            }
+
           filename: github-metrics.svg

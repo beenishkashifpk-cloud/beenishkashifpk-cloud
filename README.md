@@ -7,7 +7,7 @@
 
 # Beenish Kashif
 
-### Computer Science Student · Full-Stack Developer
+### Computer Science Student
 
 **Building practical software. Exploring modern technologies. Learning by creating.**
 

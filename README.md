@@ -51,34 +51,58 @@ I value clear code, thoughtful user experience, testing, and understanding how t
   <img src="https://skillicons.dev/icons?i=git,github,docker,vercel,githubactions" alt="Git, GitHub, Docker, Vercel, GitHub Actions" />
 </p>
 
-## Selected projects
+## Featured work
 
-### 01 · QuietSpace
-**A full-stack productivity and focus management platform.**
+A selection of projects that demonstrate different areas of software development — from full-stack product engineering to responsive web design and live data visualization.
 
-Built around task management, a synchronized focus timer, distraction logging, activity-backed goals, and analytics based on persisted user activity.
-
-- **Stack:** React, TypeScript, Vite, Tailwind CSS, FastAPI, SQLAlchemy, PostgreSQL.
-- **Status:** Core MVP implemented and tested locally; live deployment is still pending.
-- [Source code](https://github.com/beenishkashifpk-cloud/quietspace)
-
-### 02 · BeanCraft Coffee
-**A responsive three-page website for an artisan coffee brand.**
-
-Includes a home page, product information, and an order page with JavaScript form validation.
-
-- **Stack:** HTML, CSS, JavaScript.
-- **Status:** Built.
-- [Live demo](https://beancraft-coffee.vercel.app) · [Source code](https://github.com/beenishkashifpk-cloud/beancraft-coffee)
-
-### 03 · Live Nordic Rail & Maritime Traffic
-**A live transportation dashboard for Nordic rail and Baltic maritime traffic.**
-
-Uses live transport data to display train and vessel locations, an interactive map, polling freshness, and traffic analytics.
-
-- **Stack:** React, Vite, JavaScript, Leaflet, Recharts, Digitraffic APIs.
-- **Status:** Built.
-- [Live demo](https://live-nordic-rail-maritime-traffic.vercel.app) · [Source code](https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>01 · QuietSpace</h3>
+      <p><strong>Full-stack productivity platform</strong></p>
+      <p>A focus and task-management application designed around task workflows, a synchronized focus timer, distraction logging, and activity-based analytics.</p>
+      <p><strong>Highlights</strong></p>
+      <ul>
+        <li>Task management and focus sessions</li>
+        <li>Pause/resume timer with session recovery</li>
+        <li>Distraction tracking and productivity insights</li>
+      </ul>
+      <p><sub>React · TypeScript · FastAPI · PostgreSQL</sub></p>
+      <p><a href="https://github.com/beenishkashifpk-cloud/quietspace">View source →</a></p>
+      <p><sub>Core MVP tested locally · Deployment pending</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>02 · BeanCraft Coffee</h3>
+      <p><strong>Responsive coffee brand website</strong></p>
+      <p>A warm, editorial-style website for an artisan coffee brand, with product information and an order experience.</p>
+      <p><strong>Highlights</strong></p>
+      <ul>
+        <li>Distinctive coffee-inspired visual identity</li>
+        <li>Responsive home and product pages</li>
+        <li>Order form with client-side validation</li>
+      </ul>
+      <p><sub>HTML · CSS · JavaScript</sub></p>
+      <p><a href="https://beancraft-coffee.vercel.app">Live demo →</a> · <a href="https://github.com/beenishkashifpk-cloud/beancraft-coffee">Source →</a></p>
+      <p><sub>Built</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>03 · Live Nordic Rail & Maritime Traffic</h3>
+      <p><strong>Real-time transport intelligence dashboard</strong></p>
+      <p>An interactive dashboard for exploring Nordic rail movements and Baltic maritime traffic, combining live transport feeds with map-based visualization and analytics.</p>
+      <p><strong>Highlights</strong></p>
+      <ul>
+        <li>Live train and vessel positions on an interactive map</li>
+        <li>Polling status, data freshness, and refresh controls</li>
+        <li>Railway and maritime analytics with traffic breakdowns</li>
+      </ul>
+      <p><sub>React · Vite · JavaScript · Leaflet · Recharts · Digitraffic APIs</sub></p>
+      <p><a href="https://live-nordic-rail-maritime-traffic.vercel.app">Live demo →</a> · <a href="https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic">Source code →</a></p>
+      <p><sub>Built</sub></p>
+    </td>
+  </tr>
+</table>
 
 ## Currently building
 

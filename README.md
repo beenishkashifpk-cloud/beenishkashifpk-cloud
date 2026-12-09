@@ -50,16 +50,27 @@ I'm a Computer Science student interested in software engineering and full-stack
   <img src="https://skillicons.dev/icons?i=git,github,docker,vercel,githubactions" alt="Git, GitHub, Docker, Vercel, GitHub Actions" />
 </p>
 
-## 03 / SELECTED WORK
+## 03 / FEATURED PROJECTS
 
-| Project | Description | Technologies |
-|:--|:--|:--|
-| [QuietSpace](https://github.com/beenishkashifpk-cloud/quietspace) | Productivity and focus management platform | React · TypeScript · FastAPI · PostgreSQL |
-| [FoundPath](https://github.com/beenishkashifpk-cloud/Foundpath) | Campus lost-and-found application | PHP · MySQL · HTML · CSS · JavaScript |
-| [BeanCraft Coffee](https://github.com/beenishkashifpk-cloud/beancraft-coffee) | Multi-page coffee-themed website | HTML · CSS · JavaScript |
-| [Live Nordic Rail & Maritime Traffic](https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic) | Live traffic visualization project | See repository |
-| [AuditTrail](https://github.com/beenishkashifpk-cloud/audittrail) | Project and source code | See repository |
-| [Websites Animated](https://github.com/beenishkashifpk-cloud/websites_animated) | Website and animation experiments | Frontend |
+<div align="center">
+
+<a href="https://github.com/beenishkashifpk-cloud/quietspace">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=quietspace&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="QuietSpace repository card" />
+</a>
+<a href="https://github.com/beenishkashifpk-cloud/beancraft-coffee">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=beancraft-coffee&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="BeanCraft Coffee repository card" />
+</a>
+<a href="https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=live-nordic-rail-maritime-traffic&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="Live Nordic Rail and Maritime Traffic repository card" />
+</a>
+
+</div>
+
+### Project in Progress
+
+**[AuditTrail](https://github.com/beenishkashifpk-cloud/audittrail)**
+
+Currently in development. Follow the repository for updates as the project evolves.
 
 [Explore all repositories →](https://github.com/beenishkashifpk-cloud?tab=repositories)
 
@@ -67,7 +78,7 @@ I'm a Computer Science student interested in software engineering and full-stack
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/main/github-metrics.svg" alt="GitHub activity, community, repository and language metrics" width="100%" />
+<img src="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/main/github-metrics.svg" alt="GitHub activity, community, repository and most-used language metrics" width="100%" />
 
 </div>
 

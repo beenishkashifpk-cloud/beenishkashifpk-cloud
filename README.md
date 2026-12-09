@@ -54,25 +54,23 @@ I'm a Computer Science student interested in software engineering and full-stack
 
 <div align="center">
 
-<a href="https://github.com/beenishkashifpk-cloud/quietspace">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=quietspace&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="QuietSpace repository card" />
-</a>
-<a href="https://github.com/beenishkashifpk-cloud/beancraft-coffee">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=beancraft-coffee&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="BeanCraft Coffee repository card" />
-</a>
-<a href="https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=beenishkashifpk-cloud&repo=live-nordic-rail-maritime-traffic&theme=transparent&hide_border=true&title_color=8B5CF6&icon_color=8B5CF6" alt="Live Nordic Rail and Maritime Traffic repository card" />
-</a>
+| PROJECT | OVERVIEW | STATUS |
+|:--|:--|:--:|
+| **[QuietSpace ↗](https://github.com/beenishkashifpk-cloud/quietspace)** | Productivity and focus management platform | **Completed** |
+| **[BeanCraft Coffee ↗](https://github.com/beenishkashifpk-cloud/beancraft-coffee)** | Coffee-themed website project | **Completed** |
+| **[Live Nordic Rail & Maritime Traffic ↗](https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic)** | Live rail and maritime traffic visualization | **Completed** |
 
 </div>
 
-### Project in Progress
+### Currently in Development
 
-**[AuditTrail](https://github.com/beenishkashifpk-cloud/audittrail)**
+| PROJECT | OVERVIEW | STATUS |
+|:--|:--|:--:|
+| **[AuditTrail ↗](https://github.com/beenishkashifpk-cloud/audittrail)** | Active development — updates will be shared as features progress. | **In Progress** |
 
-Currently in development. Follow the repository for updates as the project evolves.
-
-[Explore all repositories →](https://github.com/beenishkashifpk-cloud?tab=repositories)
+<p align="center">
+  <a href="https://github.com/beenishkashifpk-cloud?tab=repositories">Explore all repositories →</a>
+</p>
 
 ## 04 / GITHUB ANALYTICS
 

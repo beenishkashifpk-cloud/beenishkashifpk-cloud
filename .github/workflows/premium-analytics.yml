@@ -1,0 +1,62 @@
+name: Premium GitHub Analytics
+
+on:
+  schedule:
+    - cron: "29 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build premium analytics dashboard
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          user: beenishkashifpk-cloud
+          template: classic
+          base: header, activity, community, repositories
+          config_timezone: Asia/Karachi
+          config_display: large
+          config_padding: 18
+
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_colors: github
+
+          extras_css: |
+            body {
+              background: #080d1a !important;
+              color: #e6edf7 !important;
+            }
+            svg {
+              color: #aab8d0 !important;
+            }
+            .items-wrapper {
+              background: linear-gradient(145deg, #0b1222 0%, #111c33 55%, #15152d 100%) !important;
+              border: 1px solid #283653 !important;
+              border-radius: 20px !important;
+              padding: 20px !important;
+              color: #e6edf7 !important;
+              box-shadow: 0 12px 32px rgba(0,0,0,.18) !important;
+            }
+            h1, h2, h3 {
+              color: #c4b5fd !important;
+              letter-spacing: .2px !important;
+            }
+            a {
+              color: #93c5fd !important;
+            }
+
+          filename: github-analytics.svg

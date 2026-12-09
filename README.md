@@ -135,6 +135,22 @@ A project currently in development. The repository is being developed with Next.
 
 </div>
 
+## Contribution activity
+
+<div align="center">
+
+Watch the contribution snake travel across my GitHub activity graph.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/output/github-contribution-grid-snake.svg" />
+  <img alt="Animated snake moving across the GitHub contribution graph" src="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/output/github-contribution-grid-snake.svg" width="100%" />
+</picture>
+
+<sub>Automatically refreshed every day by GitHub Actions.</sub>
+
+</div>
+
 ## My engineering approach
 
 <div align="center">

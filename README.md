@@ -68,7 +68,9 @@ A selection of projects that demonstrate different areas of software development
         <li>Distraction tracking and productivity insights</li>
       </ul>
       <p><sub>React · TypeScript · FastAPI · PostgreSQL</sub></p>
-      <p><a href="https://github.com/beenishkashifpk-cloud/quietspace">View source →</a></p>
+      <p>
+        <a href="https://github.com/beenishkashifpk-cloud/quietspace"><img src="https://img.shields.io/badge/VIEW%20SOURCE-181717?style=for-the-badge&logo=github&logoColor=white" alt="View QuietSpace source code" /></a>
+      </p>
       <p><sub>Core MVP tested locally · Deployment pending</sub></p>
     </td>
     <td width="50%" valign="top">
@@ -82,7 +84,10 @@ A selection of projects that demonstrate different areas of software development
         <li>Order form with client-side validation</li>
       </ul>
       <p><sub>HTML · CSS · JavaScript</sub></p>
-      <p><a href="https://beancraft-coffee.vercel.app">Live demo →</a> · <a href="https://github.com/beenishkashifpk-cloud/beancraft-coffee">Source →</a></p>
+      <p>
+        <a href="https://beancraft-coffee.vercel.app"><img src="https://img.shields.io/badge/LIVE%20DEMO-C58B3A?style=for-the-badge&logo=vercel&logoColor=white" alt="Open BeanCraft Coffee live demo" /></a>
+        <a href="https://github.com/beenishkashifpk-cloud/beancraft-coffee"><img src="https://img.shields.io/badge/VIEW%20SOURCE-181717?style=for-the-badge&logo=github&logoColor=white" alt="View BeanCraft Coffee source code" /></a>
+      </p>
       <p><sub>Built</sub></p>
     </td>
   </tr>
@@ -98,7 +103,10 @@ A selection of projects that demonstrate different areas of software development
         <li>Railway and maritime analytics with traffic breakdowns</li>
       </ul>
       <p><sub>React · Vite · JavaScript · Leaflet · Recharts · Digitraffic APIs</sub></p>
-      <p><a href="https://live-nordic-rail-maritime-traffic.vercel.app">Live demo →</a> · <a href="https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic">Source code →</a></p>
+      <p>
+        <a href="https://live-nordic-rail-maritime-traffic.vercel.app"><img src="https://img.shields.io/badge/LIVE%20DEMO-0B8F87?style=for-the-badge&logo=vercel&logoColor=white" alt="Open Live Nordic Traffic live demo" /></a>
+        <a href="https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic"><img src="https://img.shields.io/badge/VIEW%20SOURCE-181717?style=for-the-badge&logo=github&logoColor=white" alt="View Live Nordic Traffic source code" /></a>
+      </p>
       <p><sub>Built</sub></p>
     </td>
   </tr>

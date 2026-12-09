@@ -109,6 +109,10 @@ A selection of projects from my repositories:
 
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/beenishkashifpk-cloud/beenishkashifpk-cloud/main/github-metrics.svg" alt="Automatically generated GitHub metrics" width="100%" />
+
+<div align="center">
+
 <a href="https://github.com/beenishkashifpk-cloud">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=beenishkashifpk-cloud&show_icons=true&hide_border=true&rank_icon=github&theme=tokyonight" alt="GitHub statistics" />
 </a>

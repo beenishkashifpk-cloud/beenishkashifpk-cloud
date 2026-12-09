@@ -7,9 +7,9 @@
 
 # Beenish Kashif
 
-### Computer Science Student · Software Developer
+### Computer Science Student · Full-Stack Developer
 
-**Building practical projects. Strengthening fundamentals. Learning by creating.**
+**Building practical software. Exploring modern technologies. Learning by creating.**
 
 <p>
   <a href="https://github.com/beenishkashifpk-cloud">
@@ -22,48 +22,90 @@
 
 ---
 
-## About
+## About Me
 
-I'm a Computer Science student with a strong interest in software development and practical problem-solving. I enjoy taking ideas from concept to implementation, experimenting with different technologies, and improving my skills through hands-on projects.
+I'm a Computer Science student interested in software engineering, full-stack development, and practical problem-solving. I enjoy turning ideas into working applications, learning new tools, and improving my development workflow through hands-on projects.
 
-- Focused on writing clear, maintainable code.
-- Interested in software development, programming fundamentals, and building useful applications.
-- Comfortable working with multiple programming languages.
-- Always looking for opportunities to learn, collaborate, and grow.
+- Building web applications and full-stack projects.
+- Exploring frontend and backend development.
+- Interested in clean code, application security, and reliable software.
+- Continuously learning through experimentation and project work.
 
 ## Technical Skills
 
-**Programming languages**
+### Programming Languages
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="C" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C" />
+  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
 </p>
 
-**Core interests**
+### Frontend Development
 
-- Software development
-- Problem-solving and programming fundamentals
-- Building and improving practical projects
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router" />
+  <img src="https://img.shields.io/badge/Recharts-22B5BF?style=flat-square&logo=chartdotjs&logoColor=white" alt="Recharts" />
+</p>
+
+### Backend Development
+
+<p>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/REST_API-005571?style=flat-square" alt="REST API" />
+</p>
+
+### Databases & Data Tools
+
+<p>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/Alembic-6BAA75?style=flat-square" alt="Alembic" />
+</p>
+
+### Testing, Tools & Deployment
+
+<p>
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="Pytest" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black" alt="Ruff" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render" />
+  <img src="https://img.shields.io/badge/XAMPP-FB7A24?style=flat-square&logo=xampp&logoColor=white" alt="XAMPP" />
+</p>
 
 ## Featured Projects
 
-A selection of public repositories:
+A selection of projects from my repositories:
 
-| Project | What to explore |
+| Project | Overview |
 | --- | --- |
-| [QuietSpace](https://github.com/beenishkashifpk-cloud/quietspace) | A productivity-focused project |
-| [BeanCraft Coffee](https://github.com/beenishkashifpk-cloud/beancraft-coffee) | A coffee-themed web project |
-| [Live Nordic Rail & Maritime Traffic](https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic) | A live traffic visualization project |
-| [AuditTrail](https://github.com/beenishkashifpk-cloud/audittrail) | Explore the repository |
-| [Websites Animated](https://github.com/beenishkashifpk-cloud/websites_animated) | Animated website experiments |
+| [QuietSpace](https://github.com/beenishkashifpk-cloud/quietspace) | Full-stack productivity and focus management platform using React, TypeScript, FastAPI, and PostgreSQL. |
+| [FoundPath](https://github.com/beenishkashifpk-cloud/Foundpath) | Campus lost-and-found web application built with PHP, MySQL, HTML, CSS, and JavaScript. |
+| [BeanCraft Coffee](https://github.com/beenishkashifpk-cloud/beancraft-coffee) | Multi-page coffee-themed website built with HTML, CSS, and JavaScript. |
+| [Live Nordic Rail & Maritime Traffic](https://github.com/beenishkashifpk-cloud/live-nordic-rail-maritime-traffic) | Live traffic visualization project. |
+| [AuditTrail](https://github.com/beenishkashifpk-cloud/audittrail) | Explore the project repository. |
+| [Websites Animated](https://github.com/beenishkashifpk-cloud/websites_animated) | Frontend website and animation experiments. |
 
-> Visit my [repositories](https://github.com/beenishkashifpk-cloud?tab=repositories) to explore more of my work.
+[Explore all my repositories →](https://github.com/beenishkashifpk-cloud?tab=repositories)
 
-## GitHub at a Glance
+## GitHub Statistics
 
 <div align="center">
 
@@ -80,16 +122,16 @@ A selection of public repositories:
 
 </div>
 
-## Let's Connect
+## Connect
 
 - **GitHub:** [@beenishkashifpk-cloud](https://github.com/beenishkashifpk-cloud)
 
-I'm open to learning opportunities, collaboration, and meaningful projects.
+I'm open to learning opportunities, collaboration, and meaningful software projects.
 
 ---
 
 <div align="center">
 
-*Learn continuously. Build thoughtfully. Improve every day.*
+*Learn continuously · Build thoughtfully · Improve every day*
 
 </div>

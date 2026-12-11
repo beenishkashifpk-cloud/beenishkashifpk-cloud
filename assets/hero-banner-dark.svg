@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 236" width="960" height="236" role="img" aria-label="Beenish Kashif - Computer Science Student and Full-Stack Software Developer">
+  <defs>
+    <linearGradient id="hero-bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D1A" />
+      <stop offset="52%" stop-color="#11182E" />
+      <stop offset="100%" stop-color="#16132E" />
+    </linearGradient>
+    <linearGradient id="badge-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <radialGradient id="glow-tr-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-bl-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="hero-clip-dark">
+      <rect x="0.5" y="0.5" width="959" height="235" rx="18" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#hero-clip-dark)">
+    <rect x="0" y="0" width="960" height="236" fill="url(#hero-bg-dark)" />
+    <circle cx="840" cy="30" r="240" fill="url(#glow-tr-dark)" />
+    <circle cx="110" cy="220" r="210" fill="url(#glow-bl-dark)" />
+
+    <!-- Top status & stack pills -->
+    <rect x="36" y="24" width="326" height="28" rx="14" fill="#162038" stroke="#2E3F66" stroke-width="1" />
+    <circle class="pulse-dot" cx="55" cy="38" r="4.5" fill="#34D399" />
+    <text x="68" y="42" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">OPEN TO INTERNSHIPS &amp; COLLABORATION</text>
+
+    <rect x="614" y="24" width="310" height="28" rx="14" fill="#162038" stroke="#2E3F66" stroke-width="1" />
+    <text x="769" y="42" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.6">REACT · TYPESCRIPT · FASTAPI · POSTGRES</text>
+
+    <!-- Monogram Badge -->
+    <rect x="36" y="76" width="76" height="76" rx="18" fill="url(#badge-grad-dark)" />
+    <text x="74" y="125" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="1">BK</text>
+
+    <!-- Identity Block -->
+    <text x="134" y="104" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2">BEENISH KASHIF</text>
+    <text x="134" y="134" fill="#A78BFA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Computer Science Student  ·  Full-Stack Software Developer</text>
+    <text x="134" y="164" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400">Building calm, responsive web interfaces backed by secure Python &amp; TypeScript architectures.</text>
+
+    <!-- Bottom Highlight Strip -->
+    <line x1="36" y1="186" x2="924" y2="186" stroke="#23304E" stroke-width="1" />
+
+    <circle cx="42" cy="208" r="3.5" fill="#A78BFA" />
+    <text x="53" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Full-Stack Product Engineering</text>
+
+    <circle cx="272" cy="208" r="3.5" fill="#34D399" />
+    <text x="283" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500">HttpOnly / CSRF / CSP Security</text>
+
+    <circle cx="508" cy="208" r="3.5" fill="#A78BFA" />
+    <text x="519" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500">133+ Automated Tests (Pytest &amp; Vitest)</text>
+
+    <circle cx="776" cy="208" r="3.5" fill="#34D399" />
+    <text x="787" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Vercel &amp; Neon Cloud</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="235" rx="18" fill="none" stroke="#2A3656" stroke-width="1" />
+</svg>

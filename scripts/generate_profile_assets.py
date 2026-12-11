@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate theme-adaptive pure-SVG profile assets for beenishkashifpk-cloud."""
+"""Generate the 16-asset Midnight Aurora & Frosted Bento SVG suite for beenishkashifpk-cloud."""
 
 from __future__ import annotations
 
@@ -19,76 +19,102 @@ LANGUAGE_COLORS = {
     "TypeScript": "#3178C6",
     "Python": "#3572A5",
     "JavaScript": "#F1E05A",
-    "CSS": "#663399",
+    "CSS": "#8B5CF6",
     "HTML": "#E34C26",
     "Java": "#B07219",
     "C++": "#F34B7D",
-    "C": "#555555",
+    "C": "#64748B",
     "PHP": "#4F5D95",
-    "Shell": "#89E051",
 }
-FALLBACK_COLORS = ["#8B5CF6", "#14B8A6", "#F97316", "#EC4899"]
+FALLBACK_COLORS = ["#14B8A6", "#F97316", "#EC4899", "#38BDF8"]
+NOISE_LANGUAGES = {"Mako", "Batchfile", "Dockerfile", "Makefile", "Procfile"}
 
 FALLBACK_TELEMETRY = {
     "public_repos": 15,
-    "deployed_apps": 3,
+    "deployed_apps": 12,
     "tests_count": "133+",
     "languages": {
         "TypeScript": 595000,
-        "Python": 312000,
-        "JavaScript": 98000,
-        "CSS": 76000,
-        "HTML": 54000,
+        "Python": 342000,
+        "JavaScript": 191000,
+        "CSS": 154000,
+        "HTML": 130000,
     },
     "source": "baseline",
 }
 
 THEMES = {
     "dark": {
-        "bg_start": "#090D1A",
-        "bg_mid": "#11182E",
-        "bg_end": "#16132E",
-        "card_bg": "#0F172A",
-        "card_alt": "#131D36",
-        "border": "#2A3656",
-        "divider": "#23304E",
-        "glow_primary": "#8B5CF6",
-        "glow_primary_opacity": "0.22",
-        "glow_secondary": "#0EA5E9",
-        "glow_secondary_opacity": "0.15",
+        "canvas_a": "#070B16",
+        "canvas_b": "#0E162B",
+        "canvas_c": "#14112C",
+        "surface": "#0E1629",
+        "surface_elevated": "#131E38",
+        "code_bg": "#080D1B",
+        "code_bar": "#0D1528",
+        "border": "#263454",
+        "border_soft": "#1D2946",
+        "border_accent": "#4C3B8A",
+        "divider": "#1E2B48",
+        "grid": "#1B2640",
+        "grid_opacity": "0.35",
+        "glow_violet_op": "0.24",
+        "glow_cyan_op": "0.17",
+        "glow_rose_op": "0.12",
         "text_primary": "#F8FAFC",
         "text_secondary": "#CBD5E1",
         "text_muted": "#94A3B8",
-        "pill_bg": "#162038",
-        "pill_border": "#2E3F66",
-        "accent": "#A78BFA",
-        "accent_soft": "#241D47",
+        "pill_bg": "#15203B",
+        "pill_border": "#2B3D66",
+        "violet": "#A78BFA",
+        "violet_soft": "#221B42",
+        "cyan": "#38BDF8",
+        "cyan_soft": "#122B40",
+        "teal": "#2DD4BF",
+        "teal_soft": "#102E34",
         "emerald": "#34D399",
-        "track_bg": "#1E293B",
-        "arrow": "#64748B",
+        "emerald_soft": "#0F2E2A",
+        "amber": "#FBBF24",
+        "amber_soft": "#2F2312",
+        "indigo": "#818CF8",
+        "indigo_soft": "#1B2145",
+        "track_bg": "#1B2640",
     },
     "light": {
-        "bg_start": "#FFFFFF",
-        "bg_mid": "#F6F8FF",
-        "bg_end": "#F3F0FF",
-        "card_bg": "#FFFFFF",
-        "card_alt": "#F8FAFC",
+        "canvas_a": "#FFFFFF",
+        "canvas_b": "#F5F7FF",
+        "canvas_c": "#F3EFFF",
+        "surface": "#FFFFFF",
+        "surface_elevated": "#F8FAFC",
+        "code_bg": "#0B1120",
+        "code_bar": "#111A2E",
         "border": "#CBD5E1",
+        "border_soft": "#E2E8F0",
+        "border_accent": "#C4B5FD",
         "divider": "#E2E8F0",
-        "glow_primary": "#8B5CF6",
-        "glow_primary_opacity": "0.12",
-        "glow_secondary": "#0EA5E9",
-        "glow_secondary_opacity": "0.10",
+        "grid": "#CBD5E1",
+        "grid_opacity": "0.45",
+        "glow_violet_op": "0.14",
+        "glow_cyan_op": "0.11",
+        "glow_rose_op": "0.08",
         "text_primary": "#0F172A",
         "text_secondary": "#334155",
         "text_muted": "#64748B",
-        "pill_bg": "#EEF2FF",
-        "pill_border": "#C7D2FE",
-        "accent": "#6D28D9",
-        "accent_soft": "#EDE9FE",
+        "pill_bg": "#F1F5F9",
+        "pill_border": "#CBD5E1",
+        "violet": "#6D28D9",
+        "violet_soft": "#EDE9FE",
+        "cyan": "#0284C7",
+        "cyan_soft": "#E0F2FE",
+        "teal": "#0D9488",
+        "teal_soft": "#CCFBF1",
         "emerald": "#059669",
+        "emerald_soft": "#D1FAE5",
+        "amber": "#D97706",
+        "amber_soft": "#FEF3C7",
+        "indigo": "#4F46E5",
+        "indigo_soft": "#E0E7FF",
         "track_bg": "#E2E8F0",
-        "arrow": "#64748B",
     },
 }
 
@@ -142,7 +168,7 @@ def fetch_telemetry() -> dict:
         public_repos = int(user_data.get("public_repos") or len(repos_data))
         return {
             "public_repos": public_repos,
-            "deployed_apps": max(live_homepages, 3),
+            "deployed_apps": max(live_homepages, 4),
             "tests_count": "133+",
             "languages": lang_totals,
             "source": "github-api",
@@ -151,244 +177,642 @@ def fetch_telemetry() -> dict:
         return dict(FALLBACK_TELEMETRY)
 
 
-def render_hero_banner(theme_name: str, t: dict[str, str]) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 236" width="960" height="236" role="img" aria-label="Beenish Kashif - Computer Science Student and Full-Stack Software Developer">
+def render_pill_rows(
+    items: list[str],
+    start_x: int,
+    start_y: int,
+    max_width: int,
+    fill: str,
+    stroke: str,
+    text_color: str,
+    font_size: float = 11.0,
+    height: int = 23,
+    gap_x: int = 7,
+    row_gap: int = 29,
+) -> str:
+    """Lay out pill badges dynamically without overflowing or overlapping."""
+    out: list[str] = []
+    cx = start_x
+    cy = start_y
+    for label in items:
+        w = max(46, int(len(label) * (font_size * 0.59) + 20))
+        if cx > start_x and (cx + w) > (start_x + max_width):
+            cx = start_x
+            cy += row_gap
+        rx = height / 2.0
+        tx = cx + w / 2.0
+        ty = cy + (height * 0.67)
+        out.append(
+            f'<rect x="{cx}" y="{cy}" width="{w}" height="{height}" rx="{rx:.1f}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="0.9" />'
+            f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" fill="{text_color}" '
+            f'font-family="{FONT_SANS}" font-size="{font_size}" font-weight="600">{escape(label)}</text>'
+        )
+        cx += w + gap_x
+    return "\n    ".join(out)
+
+
+def render_hero_studio(theme_name: str, t: dict[str, str], telemetry: dict) -> str:
+    public_repos = telemetry.get("public_repos", 15)
+    deployed_apps = telemetry.get("deployed_apps", 12)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Beenish Kashif - Full-Stack Software Developer Studio">
   <defs>
-    <linearGradient id="hero-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg_start']}" />
-      <stop offset="52%" stop-color="{t['bg_mid']}" />
-      <stop offset="100%" stop-color="{t['bg_end']}" />
+    <linearGradient id="hs-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="55%" stop-color="{t['canvas_b']}" />
+      <stop offset="100%" stop-color="{t['canvas_c']}" />
     </linearGradient>
-    <linearGradient id="badge-grad-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="hs-crest-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7C3AED" />
-      <stop offset="100%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#0EA5E9" />
     </linearGradient>
-    <radialGradient id="glow-tr-{theme_name}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['glow_primary']}" stop-opacity="{t['glow_primary_opacity']}" />
-      <stop offset="100%" stop-color="{t['glow_primary']}" stop-opacity="0" />
+    <linearGradient id="hs-specular-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['violet']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['violet']}" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="{t['cyan']}" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="hs-glow-v-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="{t['glow_violet_op']}" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow-bl-{theme_name}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['glow_secondary']}" stop-opacity="{t['glow_secondary_opacity']}" />
-      <stop offset="100%" stop-color="{t['glow_secondary']}" stop-opacity="0" />
+    <radialGradient id="hs-glow-c-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="{t['glow_cyan_op']}" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="hero-clip-{theme_name}">
-      <rect x="0.5" y="0.5" width="959" height="235" rx="18" />
+    <pattern id="hs-grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{t['grid']}" stroke-width="0.6" opacity="{t['grid_opacity']}" />
+    </pattern>
+    <clipPath id="hs-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="959" height="319" rx="18" />
+    </clipPath>
+    <clipPath id="hs-code-clip-{theme_name}">
+      <rect x="546" y="26" width="380" height="268" rx="14" />
     </clipPath>
   </defs>
   <style>
-    @keyframes pulse {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
-    }}
-    .pulse-dot {{ animation: pulse 2.4s ease-in-out infinite; }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .hs-pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+    .hs-cursor {{ animation: blink 1.1s step-end infinite; }}
   </style>
 
-  <g clip-path="url(#hero-clip-{theme_name})">
-    <rect x="0" y="0" width="960" height="236" fill="url(#hero-bg-{theme_name})" />
-    <circle cx="840" cy="30" r="240" fill="url(#glow-tr-{theme_name})" />
-    <circle cx="110" cy="220" r="210" fill="url(#glow-bl-{theme_name})" />
+  <g clip-path="url(#hs-clip-{theme_name})">
+    <rect x="0" y="0" width="960" height="320" fill="url(#hs-bg-{theme_name})" />
+    <rect x="0" y="0" width="960" height="320" fill="url(#hs-grid-{theme_name})" />
+    <circle cx="800" cy="40" r="270" fill="url(#hs-glow-v-{theme_name})" />
+    <circle cx="140" cy="295" r="240" fill="url(#hs-glow-c-{theme_name})" />
 
-    <!-- Top status & stack pills -->
-    <rect x="36" y="24" width="326" height="28" rx="14" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1" />
-    <circle class="pulse-dot" cx="55" cy="38" r="4.5" fill="{t['emerald']}" />
-    <text x="68" y="42" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="11" font-weight="600" letter-spacing="0.8">OPEN TO INTERNSHIPS &amp; COLLABORATION</text>
+    <!-- Left Column: Identity & Manifesto -->
+    <rect x="36" y="26" width="328" height="28" rx="14" fill="{t['emerald_soft']}" stroke="{t['emerald']}" stroke-width="0.8" />
+    <circle class="hs-pulse" cx="53" cy="40" r="4" fill="{t['emerald']}" />
+    <text x="65" y="44" fill="{t['emerald']}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700" letter-spacing="0.8">AVAILABLE FOR INTERNSHIPS &amp; COLLABORATION</text>
 
-    <rect x="614" y="24" width="310" height="28" rx="14" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1" />
-    <text x="769" y="42" text-anchor="middle" fill="{t['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="0.6">REACT · TYPESCRIPT · FASTAPI · POSTGRES</text>
+    <rect x="36" y="72" width="58" height="58" rx="15" fill="url(#hs-crest-{theme_name})" />
+    <text x="65" y="110" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_SANS}" font-size="24" font-weight="800" letter-spacing="0.8">BK</text>
 
-    <!-- Monogram Badge -->
-    <rect x="36" y="76" width="76" height="76" rx="18" fill="url(#badge-grad-{theme_name})" />
-    <text x="74" y="125" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_SANS}" font-size="30" font-weight="800" letter-spacing="1">BK</text>
+    <text x="110" y="96" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="31" font-weight="800" letter-spacing="1">BEENISH KASHIF</text>
+    <text x="110" y="122" fill="{t['violet']}" font-family="{FONT_SANS}" font-size="15" font-weight="600">Full-Stack Software Developer · CS Student</text>
 
-    <!-- Identity Block -->
-    <text x="134" y="104" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="1.2">BEENISH KASHIF</text>
-    <text x="134" y="134" fill="{t['accent']}" font-family="{FONT_SANS}" font-size="16" font-weight="600">Computer Science Student  ·  Full-Stack Software Developer</text>
-    <text x="134" y="164" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="14" font-weight="400">Building calm, responsive web interfaces backed by secure Python &amp; TypeScript architectures.</text>
+    <text x="36" y="156" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="13.5" font-weight="400">Designing calm, accessible React &amp; TypeScript interfaces backed by</text>
+    <text x="36" y="177" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="13.5" font-weight="400">security-hardened Python, FastAPI, and PostgreSQL architectures.</text>
 
-    <!-- Bottom Highlight Strip -->
-    <line x1="36" y1="186" x2="924" y2="186" stroke="{t['divider']}" stroke-width="1" />
+    <!-- 3 Glass Stat Chips -->
+    <rect x="36" y="200" width="152" height="54" rx="12" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1" />
+    <text x="50" y="225" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="20" font-weight="800">{public_repos}</text>
+    <text x="50" y="244" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="11" font-weight="500">Public Repositories</text>
 
-    <circle cx="42" cy="208" r="3.5" fill="{t['accent']}" />
-    <text x="53" y="212" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Full-Stack Product Engineering</text>
+    <rect x="198" y="200" width="152" height="54" rx="12" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1" />
+    <text x="212" y="225" fill="{t['violet']}" font-family="{FONT_SANS}" font-size="20" font-weight="800">133+</text>
+    <text x="212" y="244" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="11" font-weight="500">Automated CI Tests</text>
 
-    <circle cx="272" cy="208" r="3.5" fill="{t['emerald']}" />
-    <text x="283" y="212" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">HttpOnly / CSRF / CSP Security</text>
+    <rect x="360" y="200" width="162" height="54" rx="12" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1" />
+    <text x="374" y="225" fill="{t['emerald']}" font-family="{FONT_SANS}" font-size="20" font-weight="800">{deployed_apps} Live</text>
+    <text x="374" y="244" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="11" font-weight="500">Cloud Deployments</text>
 
-    <circle cx="508" cy="208" r="3.5" fill="{t['accent']}" />
-    <text x="519" y="212" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">133+ Automated Tests (Pytest &amp; Vitest)</text>
+    <text x="36" y="284" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="0.4">REACT 19 · TYPESCRIPT · FASTAPI · NEON POSTGRESQL · VERCEL</text>
 
-    <circle cx="776" cy="208" r="3.5" fill="{t['emerald']}" />
-    <text x="787" y="212" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Vercel &amp; Neon Cloud</text>
+    <!-- Right Column: Frosted Code Editor Window -->
+    <g clip-path="url(#hs-code-clip-{theme_name})">
+      <rect x="546" y="26" width="380" height="268" fill="{t['code_bg']}" />
+      <rect x="546" y="26" width="380" height="34" fill="{t['code_bar']}" />
+      <line x1="546" y1="60" x2="926" y2="60" stroke="#1E293B" stroke-width="1" />
+      <circle cx="566" cy="43" r="5" fill="#F43F5E" />
+      <circle cx="582" cy="43" r="5" fill="#F59E0B" />
+      <circle cx="598" cy="43" r="5" fill="#10B981" />
+      <text x="742" y="47" text-anchor="middle" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11" font-weight="600">beenish.config.ts</text>
+
+      <!-- Code Lines -->
+      <text x="560" y="84" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">01</text>
+      <text x="586" y="84" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#C084FC">const</tspan><tspan fill="#E2E8F0"> engineer = {{</tspan></text>
+
+      <text x="560" y="105" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">02</text>
+      <text x="586" y="105" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  role</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"Full-Stack Developer"</tspan><tspan fill="#94A3B8">,</tspan></text>
+
+      <text x="560" y="126" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">03</text>
+      <text x="586" y="126" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  ui</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#FBBF24">"React 19"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FBBF24">"TypeScript"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FBBF24">"Next.js"</tspan><tspan fill="#94A3B8">],</tspan></text>
+
+      <text x="560" y="147" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">04</text>
+      <text x="586" y="147" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  api</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#FBBF24">"Python 3.13"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FBBF24">"FastAPI"</tspan><tspan fill="#94A3B8">],</tspan></text>
+
+      <text x="560" y="168" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">05</text>
+      <text x="586" y="168" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  data</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#FBBF24">"PostgreSQL"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FBBF24">"SQLAlchemy"</tspan><tspan fill="#94A3B8">],</tspan></text>
+
+      <text x="560" y="189" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">06</text>
+      <text x="586" y="189" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  sec</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#34D399">"HttpOnly+CSRF"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#34D399">"CSP"</tspan><tspan fill="#94A3B8">],</tspan></text>
+
+      <text x="560" y="210" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">07</text>
+      <text x="586" y="210" font-family="{FONT_MONO}" font-size="11.5"><tspan fill="#38BDF8">  ship</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"133/133 Tests Passing"</tspan></text>
+
+      <text x="560" y="231" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">08</text>
+      <text x="586" y="231" fill="#E2E8F0" font-family="{FONT_MONO}" font-size="11.5">}};</text>
+      <rect class="hs-cursor" x="610" y="219" width="7" height="14" rx="1.5" fill="#A78BFA" />
+
+      <!-- Code Window Bottom Bar -->
+      <rect x="546" y="256" width="380" height="38" fill="{t['code_bar']}" />
+      <line x1="546" y1="256" x2="926" y2="256" stroke="#1E293B" stroke-width="1" />
+      <circle class="hs-pulse" cx="566" cy="275" r="4" fill="#34D399" />
+      <text x="578" y="279" fill="#34D399" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">PRODUCTION READY · 3 FLAGSHIP WEB APPS</text>
+    </g>
+    <rect x="546" y="26" width="380" height="268" rx="14" fill="none" stroke="#2D3D63" stroke-width="1.2" />
   </g>
 
-  <rect x="0.5" y="0.5" width="959" height="235" rx="18" fill="none" stroke="{t['border']}" stroke-width="1" />
+  <rect x="80" y="0.5" width="800" height="1.5" fill="url(#hs-specular-{theme_name})" />
+  <rect x="0.5" y="0.5" width="959" height="319" rx="18" fill="none" stroke="{t['border']}" stroke-width="1" />
 </svg>
 """
 
 
-def render_architecture_diagram(theme_name: str, t: dict[str, str]) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232" role="img" aria-label="QuietSpace Production Architecture Blueprint: Vercel Frontend SPA to FastAPI Serverless API to Neon PostgreSQL 16">
+def render_tech_bento(theme_name: str, t: dict[str, str]) -> str:
+    cards = [
+        {
+            "x": 28,
+            "y": 50,
+            "accent": t["cyan"],
+            "soft": t["cyan_soft"],
+            "title": "Frontend &amp; Interactive UI",
+            "icon_path": "M8 10l-4 4 4 4M20 10l4 4-4 4M16 8l-4 12",
+            "pills": ["React 19", "TypeScript", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "Recharts", "Leaflet", "Zod"],
+        },
+        {
+            "x": 488,
+            "y": 50,
+            "accent": t["emerald"],
+            "soft": t["emerald_soft"],
+            "title": "Backend APIs &amp; Cloud Data",
+            "icon_path": "M6 9c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 5c0 1.7 3.6 3 8 3s8-1.3 8-3m-16-5v10c0 1.7 3.6 3 8 3s8-1.3 8-3V9",
+            "pills": ["Python 3.13", "FastAPI", "PostgreSQL", "Neon Serverless", "SQLAlchemy", "Alembic", "Pydantic", "MySQL", "PHP"],
+        },
+        {
+            "x": 28,
+            "y": 182,
+            "accent": t["violet"],
+            "soft": t["violet_soft"],
+            "title": "Security, Testing &amp; DevOps",
+            "icon_path": "M14 5l7 3v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V8l7-3zm-2.5 9l1.8 1.8L17 12",
+            "pills": ["HttpOnly + CSRF", "CSP Headers", "HMAC Rate Limit", "Pytest", "Vitest", "Ruff", "GitHub Actions", "Docker", "Vercel"],
+        },
+        {
+            "x": 488,
+            "y": 182,
+            "accent": t["amber"],
+            "soft": t["amber_soft"],
+            "title": "CS Foundations &amp; Languages",
+            "icon_path": "M7 7h14v10H7zM11 21h6M14 17v4",
+            "pills": ["Data Structures", "Algorithms", "OOP", "System Design", "C", "C++", "Java", "JavaScript ES6+"],
+        },
+    ]
+
+    cards_svg: list[str] = []
+    for c in cards:
+        cx, cy = c["x"], c["y"]
+        pills_markup = render_pill_rows(
+            c["pills"],
+            start_x=cx + 18,
+            start_y=cy + 56,
+            max_width=408,
+            fill=t["pill_bg"],
+            stroke=t["pill_border"],
+            text_color=t["text_secondary"],
+            font_size=10.8,
+            height=22,
+            gap_x=6,
+            row_gap=28,
+        )
+        cards_svg.append(
+            f'<rect x="{cx}" y="{cy}" width="444" height="122" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.1" />\n'
+            f'    <rect x="{cx + 18}" y="{cy}" width="64" height="3" rx="1.5" fill="{c["accent"]}" />\n'
+            f'    <rect x="{cx + 18}" y="{cy + 14}" width="28" height="28" rx="8" fill="{c["soft"]}" />\n'
+            f'    <g transform="translate({cx + 18}, {cy + 14})">'
+            f'<path d="{c["icon_path"]}" fill="none" stroke="{c["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />'
+            f'</g>\n'
+            f'    <text x="{cx + 55}" y="{cy + 33}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="14" font-weight="700">{c["title"]}</text>\n'
+            f'    {pills_markup}'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" width="960" height="322" role="img" aria-label="Technical Arsenal and Engineering Stack Bento">
   <defs>
-    <linearGradient id="arch-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg_start']}" />
-      <stop offset="100%" stop-color="{t['bg_mid']}" />
+    <linearGradient id="tb-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="100%" stop-color="{t['canvas_b']}" />
     </linearGradient>
-    <clipPath id="arch-clip-{theme_name}">
-      <rect x="0.5" y="0.5" width="959" height="231" rx="16" />
+    <clipPath id="tb-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="959" height="321" rx="18" />
     </clipPath>
   </defs>
 
-  <g clip-path="url(#arch-clip-{theme_name})">
-    <rect x="0" y="0" width="960" height="232" fill="url(#arch-bg-{theme_name})" />
+  <g clip-path="url(#tb-clip-{theme_name})">
+    <rect x="0" y="0" width="960" height="322" fill="url(#tb-bg-{theme_name})" />
+    <text x="28" y="33" fill="{t['violet']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1">01 // ENGINEERING ARSENAL &amp; TECHNICAL STACK</text>
+    <text x="932" y="33" text-anchor="end" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="11">4 CORE DOMAINS · FULL-STACK</text>
 
-    <!-- Header -->
-    <text x="32" y="34" fill="{t['accent']}" font-family="{FONT_SANS}" font-size="12" font-weight="700" letter-spacing="1.1">QUIETSPACE  ·  PRODUCTION ARCHITECTURE BLUEPRINT</text>
-
-    <rect x="736" y="16" width="192" height="26" rx="13" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1" />
-    <circle cx="753" cy="29" r="4" fill="{t['emerald']}" />
-    <text x="765" y="33" fill="{t['text_secondary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">LIVE ON VERCEL + NEON</text>
-
-    <!-- Tier Card 1: Frontend -->
-    <rect x="32" y="56" width="256" height="122" rx="14" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.2" />
-    <text x="48" y="82" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Frontend SPA · Vercel</text>
-    <text x="48" y="106" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">React 19 · TypeScript · Vite</text>
-    <text x="48" y="126" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Tailwind CSS · TanStack Query</text>
-    <rect x="48" y="140" width="212" height="24" rx="6" fill="{t['accent_soft']}" />
-    <text x="60" y="156" fill="{t['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="600">Enforced CSP · 66 Vitest Tests</text>
-
-    <!-- Connector 1 -->
-    <text x="320" y="101" text-anchor="middle" fill="{t['text_secondary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">/api/* Proxy</text>
-    <line x1="292" y1="117" x2="342" y2="117" stroke="{t['accent']}" stroke-width="2" stroke-dasharray="4 3" />
-    <polygon points="348,117 339,112 339,122" fill="{t['accent']}" />
-    <text x="320" y="136" text-anchor="middle" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="10">HttpOnly + CSRF</text>
-
-    <!-- Tier Card 2: Backend -->
-    <rect x="352" y="56" width="256" height="122" rx="14" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.2" />
-    <text x="368" y="82" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Serverless API · Python 3.13</text>
-    <text x="368" y="106" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">FastAPI · SQLAlchemy · Pydantic</text>
-    <text x="368" y="126" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">HMAC-SHA256 Atomic Rate Limit</text>
-    <rect x="368" y="140" width="224" height="24" rx="6" fill="{t['accent_soft']}" />
-    <text x="380" y="156" fill="{t['accent']}" font-family="{FONT_MONO}" font-size="11" font-weight="600">Zero-Drift Timer · 67 Pytest Tests</text>
-
-    <!-- Connector 2 -->
-    <text x="640" y="101" text-anchor="middle" fill="{t['text_secondary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">TLS SQL</text>
-    <line x1="612" y1="117" x2="662" y2="117" stroke="{t['emerald']}" stroke-width="2" />
-    <polygon points="668,117 659,112 659,122" fill="{t['emerald']}" />
-    <text x="640" y="136" text-anchor="middle" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="10">Alembic Guard</text>
-
-    <!-- Tier Card 3: Database -->
-    <rect x="672" y="56" width="256" height="122" rx="14" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.2" />
-    <text x="688" y="82" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Neon PostgreSQL 16</text>
-    <text x="688" y="106" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Users · Sessions · Tasks · Goals</text>
-    <text x="688" y="126" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Focus &amp; IANA Timezone Analytics</text>
-    <rect x="688" y="140" width="224" height="24" rx="6" fill="{t['accent_soft']}" />
-    <text x="700" y="156" fill="{t['emerald']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">PITR · Isolated Preview Branches</text>
-
-    <!-- Footer Strip -->
-    <line x1="32" y1="190" x2="928" y2="190" stroke="{t['divider']}" stroke-width="1" />
-    <text x="32" y="211" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="11.5" font-weight="500">CI/CD: GitHub Actions (Ruff · Alembic Check · Pytest · Vitest · TypeScript Build)</text>
-    <text x="928" y="211" text-anchor="end" fill="{t['accent']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">quietspace-jet.vercel.app</text>
+    {"".join(cards_svg)}
   </g>
 
-  <rect x="0.5" y="0.5" width="959" height="231" rx="16" fill="none" stroke="{t['border']}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="959" height="321" rx="18" fill="none" stroke="{t['border']}" stroke-width="1" />
+</svg>
+"""
+
+
+def render_flagship_quietspace(theme_name: str, t: dict[str, str]) -> str:
+    proof_pills = render_pill_rows(
+        [
+            "Zero-Drift Server Timer",
+            "HttpOnly + CSRF + Origin Guard",
+            "HMAC-SHA256 Rate Limit",
+            "Enforced CSP Header",
+            "Explore Live App ↗",
+        ],
+        start_x=32,
+        start_y=260,
+        max_width=896,
+        fill=t["pill_bg"],
+        stroke=t["pill_border"],
+        text_color=t["text_secondary"],
+        font_size=11.0,
+        height=24,
+        gap_x=8,
+        row_gap=30,
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="Flagship Case Study: QuietSpace Smart Workspace and Focus Platform">
+  <defs>
+    <linearGradient id="fq-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="50%" stop-color="{t['canvas_b']}" />
+      <stop offset="100%" stop-color="{t['canvas_c']}" />
+    </linearGradient>
+    <radialGradient id="fq-glow-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="{t['glow_violet_op']}" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="fq-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="959" height="339" rx="18" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes streamFlow {{
+      from {{ stroke-dashoffset: 22; }}
+      to {{ stroke-dashoffset: 0; }}
+    }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    .fq-stream {{ animation: streamFlow 1.2s linear infinite; }}
+    .fq-pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+  </style>
+
+  <g clip-path="url(#fq-clip-{theme_name})">
+    <rect x="0" y="0" width="960" height="340" fill="url(#fq-bg-{theme_name})" />
+    <circle cx="820" cy="70" r="260" fill="url(#fq-glow-{theme_name})" />
+    <rect x="32" y="0" width="110" height="3.5" rx="1.75" fill="{t['violet']}" />
+
+    <!-- Header -->
+    <text x="32" y="32" fill="{t['violet']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1">02 // FLAGSHIP PRODUCTION CASE STUDY</text>
+    <rect x="652" y="14" width="276" height="26" rx="13" fill="{t['emerald_soft']}" stroke="{t['emerald']}" stroke-width="0.8" />
+    <circle class="fq-pulse" cx="669" cy="27" r="4" fill="{t['emerald']}" />
+    <text x="681" y="31" fill="{t['emerald']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">LIVE · quietspace-jet.vercel.app</text>
+
+    <text x="32" y="64" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="22" font-weight="800">QuietSpace — Calm Workspace &amp; Zero-Drift Focus Platform</text>
+    <text x="32" y="88" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="13">Structured task horizons, PostgreSQL-anchored Pomodoro sessions, distraction tracking, recurring goals &amp; IANA analytics.</text>
+
+    <!-- Tier 1: Frontend -->
+    <rect x="32" y="110" width="256" height="124" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2" />
+    <rect x="48" y="110" width="54" height="3" rx="1.5" fill="{t['cyan']}" />
+    <text x="48" y="136" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Frontend SPA · Vercel</text>
+    <text x="48" y="160" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">React 19 · TypeScript · Vite</text>
+    <text x="48" y="180" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Tailwind CSS · TanStack Query</text>
+    <rect x="48" y="196" width="212" height="24" rx="6" fill="{t['cyan_soft']}" />
+    <text x="58" y="212" fill="{t['cyan']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">Enforced CSP · 66 Vitest Tests</text>
+
+    <!-- Animated Stream 1 -->
+    <text x="320" y="156" text-anchor="middle" fill="{t['text_secondary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">/api/* Proxy</text>
+    <line class="fq-stream" x1="292" y1="172" x2="342" y2="172" stroke="{t['violet']}" stroke-width="2.2" stroke-dasharray="6 5" />
+    <polygon points="348,172 339,167 339,177" fill="{t['violet']}" />
+    <text x="320" y="191" text-anchor="middle" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="10">HttpOnly + CSRF</text>
+
+    <!-- Tier 2: Backend -->
+    <rect x="352" y="110" width="256" height="124" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2" />
+    <rect x="368" y="110" width="54" height="3" rx="1.5" fill="{t['violet']}" />
+    <text x="368" y="136" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Serverless API · Python 3.13</text>
+    <text x="368" y="160" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">FastAPI · SQLAlchemy · Pydantic</text>
+    <text x="368" y="180" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">HMAC-SHA256 Atomic Rate Limit</text>
+    <rect x="368" y="196" width="224" height="24" rx="6" fill="{t['violet_soft']}" />
+    <text x="378" y="212" fill="{t['violet']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">Zero-Drift · 67 Pytest Tests</text>
+
+    <!-- Animated Stream 2 -->
+    <text x="640" y="156" text-anchor="middle" fill="{t['text_secondary']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">TLS SQL</text>
+    <line class="fq-stream" x1="612" y1="172" x2="662" y2="172" stroke="{t['emerald']}" stroke-width="2.2" stroke-dasharray="6 5" />
+    <polygon points="668,172 659,167 659,177" fill="{t['emerald']}" />
+    <text x="640" y="191" text-anchor="middle" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="10">Alembic Guard</text>
+
+    <!-- Tier 3: Database -->
+    <rect x="672" y="110" width="256" height="124" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.2" />
+    <rect x="688" y="110" width="54" height="3" rx="1.5" fill="{t['emerald']}" />
+    <text x="688" y="136" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Neon PostgreSQL 16</text>
+    <text x="688" y="160" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Users · Sessions · Tasks · Goals</text>
+    <text x="688" y="180" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12">Focus &amp; IANA Timezone Analytics</text>
+    <rect x="688" y="196" width="224" height="24" rx="6" fill="{t['emerald_soft']}" />
+    <text x="698" y="212" fill="{t['emerald']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">PITR · Preview Branch Isolation</text>
+
+    <!-- Footer Capsules -->
+    <line x1="32" y1="248" x2="928" y2="248" stroke="{t['divider']}" stroke-width="1" />
+    {proof_pills}
+    <text x="32" y="316" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="11">CI/CD VERIFIED: Ruff Lint · Alembic Check · 67 Pytest · 66 Vitest · TypeScript Production Build</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="339" rx="18" fill="none" stroke="{t['border']}" stroke-width="1" />
+</svg>
+"""
+
+
+def render_project_card(
+    theme_name: str,
+    t: dict[str, str],
+    card_id: str,
+    num: str,
+    status_label: str,
+    pulsing: bool,
+    accent_key: str,
+    soft_key: str,
+    title: str,
+    subtitle: str,
+    bullets: list[str],
+    pills: list[str],
+) -> str:
+    accent = t[accent_key]
+    soft = t[soft_key]
+    pills_markup = render_pill_rows(
+        pills,
+        start_x=26,
+        start_y=196,
+        max_width=418,
+        fill=t["pill_bg"],
+        stroke=t["pill_border"],
+        text_color=t["text_secondary"],
+        font_size=10.8,
+        height=23,
+        gap_x=6,
+        row_gap=28,
+    )
+    dot_cls = ' class="pc-pulse"' if pulsing else ""
+    bullet_lines = []
+    for idx, b in enumerate(bullets[:3]):
+        by = 134 + idx * 21
+        bullet_lines.append(
+            f'<circle cx="31" cy="{by - 4}" r="2.5" fill="{accent}" />'
+            f'<text x="42" y="{by}" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="12.2">{escape(b)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 264" width="470" height="264" role="img" aria-label="{escape(title)}">
+  <defs>
+    <linearGradient id="pc-bg-{card_id}-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="100%" stop-color="{t['canvas_b']}" />
+    </linearGradient>
+    <radialGradient id="pc-glow-{card_id}-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="pc-clip-{card_id}-{theme_name}">
+      <rect x="0.5" y="0.5" width="469" height="263" rx="16" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .pc-pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+  </style>
+
+  <g clip-path="url(#pc-clip-{card_id}-{theme_name})">
+    <rect x="0" y="0" width="470" height="264" fill="url(#pc-bg-{card_id}-{theme_name})" />
+    <circle cx="420" cy="30" r="170" fill="url(#pc-glow-{card_id}-{theme_name})" />
+    <rect x="26" y="0" width="76" height="3.5" rx="1.75" fill="{accent}" />
+
+    <rect x="26" y="22" width="144" height="24" rx="12" fill="{soft}" stroke="{accent}" stroke-width="0.7" />
+    <circle{dot_cls} cx="41" cy="34" r="3.5" fill="{accent}" />
+    <text x="52" y="38" fill="{accent}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.6">{escape(status_label)}</text>
+    <text x="444" y="38" text-anchor="end" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="12" font-weight="700">#{escape(num)}</text>
+
+    <text x="26" y="76" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="19.5" font-weight="800">{escape(title)}</text>
+    <text x="26" y="100" fill="{accent}" font-family="{FONT_SANS}" font-size="12.8" font-weight="600">{escape(subtitle)}</text>
+
+    <line x1="26" y1="112" x2="444" y2="112" stroke="{t['divider']}" stroke-width="1" />
+    {"".join(bullet_lines)}
+
+    {pills_markup}
+  </g>
+
+  <rect x="0.5" y="0.5" width="469" height="263" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.1" />
+</svg>
+"""
+
+
+def render_audittrail_strip(theme_name: str, t: dict[str, str]) -> str:
+    pills_markup = render_pill_rows(
+        ["Next.js", "TypeScript", "React", "Vercel Preview", "View Repo ↗"],
+        start_x=612,
+        start_y=34,
+        max_width=318,
+        fill=t["pill_bg"],
+        stroke=t["pill_border"],
+        text_color=t["text_secondary"],
+        font_size=11.0,
+        height=24,
+        gap_x=7,
+        row_gap=30,
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 128" width="960" height="128" role="img" aria-label="04 AuditTrail - Currently Building in Next.js and TypeScript">
+  <defs>
+    <linearGradient id="at-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="100%" stop-color="{t['canvas_b']}" />
+    </linearGradient>
+    <clipPath id="at-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="959" height="127" rx="16" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .at-pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+  </style>
+
+  <g clip-path="url(#at-clip-{theme_name})">
+    <rect x="0" y="0" width="960" height="128" fill="url(#at-bg-{theme_name})" />
+    <rect x="0" y="20" width="4" height="88" rx="2" fill="{t['indigo']}" />
+
+    <rect x="32" y="20" width="184" height="23" rx="11.5" fill="{t['amber_soft']}" stroke="{t['amber']}" stroke-width="0.7" />
+    <circle class="at-pulse" cx="46" cy="31.5" r="3.5" fill="{t['amber']}" />
+    <text x="56" y="35.5" fill="{t['amber']}" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.6">IN ACTIVE DEVELOPMENT</text>
+    <text x="228" y="35.5" fill="{t['indigo']}" font-family="{FONT_MONO}" font-size="11" font-weight="700">04 // ENGINEERING LABS</text>
+
+    <text x="32" y="70" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="18.5" font-weight="800">AuditTrail — Traceable Workflow &amp; Audit Application</text>
+    <text x="32" y="96" fill="{t['text_secondary']}" font-family="{FONT_SANS}" font-size="12.8">Modular Next.js &amp; TypeScript architecture exploring typed routes, structured records, and clean UI patterns.</text>
+
+    {pills_markup}
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="127" rx="16" fill="none" stroke="{t['border']}" stroke-width="1" />
 </svg>
 """
 
 
 def render_telemetry_dashboard(theme_name: str, t: dict[str, str], telemetry: dict) -> str:
     raw_langs: dict[str, int] = telemetry.get("languages") or FALLBACK_TELEMETRY["languages"]
-    sorted_langs = sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)
-    top_langs = sorted_langs[:6]
-    total_bytes = sum(v for _, v in top_langs) or 1
+    filtered = {k: v for k, v in raw_langs.items() if k not in NOISE_LANGUAGES and v > 0}
+    raw_total = sum(filtered.values()) or 1
+    major_langs = [(k, v) for k, v in filtered.items() if (v / raw_total) >= 0.005]
+    if not major_langs:
+        major_langs = list(FALLBACK_TELEMETRY["languages"].items())
 
-    # Assign colors and compute stacked progress bar segments across 392px width
-    bar_x = 514
-    bar_y = 98
-    bar_width = 392.0
-    bar_height = 14
+    major_langs.sort(key=lambda kv: kv[1], reverse=True)
+    top_langs = major_langs[:5]
+    display_total = sum(v for _, v in top_langs) or 1
+
+    bar_x = 510
+    bar_y = 96
+    bar_width = 396.0
+    bar_height = 12
 
     segments_svg: list[str] = []
-    legend_svg: list[str] = []
+    bars_svg: list[str] = []
 
-    cursor_x = bar_x
+    cursor_x = float(bar_x)
     for idx, (lang, byte_count) in enumerate(top_langs):
         color = LANGUAGE_COLORS.get(lang, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
-        pct = (byte_count / total_bytes) * 100.0
+        pct = (byte_count / display_total) * 100.0
         if idx == len(top_langs) - 1:
             seg_w = max(0.0, (bar_x + bar_width) - cursor_x)
         else:
-            seg_w = max(4.0, (byte_count / total_bytes) * bar_width)
+            seg_w = max(6.0, (byte_count / display_total) * bar_width)
         segments_svg.append(
             f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_height}" fill="{color}" />'
         )
         cursor_x += seg_w
 
-        col = idx % 2
-        row = idx // 2
-        lx = 514 if col == 0 else 720
-        ly = 138 + row * 28
-        legend_svg.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{color}" />'
-            f'<text x="{lx + 18}" y="{ly}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="12.5" font-weight="600">{escape(lang)}</text>'
-            f'<text x="{lx + 186}" y="{ly}" text-anchor="end" fill="{t["text_muted"]}" font-family="{FONT_MONO}" font-size="12" font-weight="500">{pct:.1f}%</text>'
+        row_y = 134 + idx * 27
+        track_x = 626
+        track_w = 220.0
+        fill_w = max(8.0, (byte_count / display_total) * track_w)
+        bars_svg.append(
+            f'<circle cx="515" cy="{row_y - 4}" r="4.5" fill="{color}" />'
+            f'<text x="528" y="{row_y}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="12.5" font-weight="600">{escape(lang)}</text>'
+            f'<rect x="{track_x}" y="{row_y - 9}" width="{int(track_w)}" height="8" rx="4" fill="{t["track_bg"]}" />'
+            f'<rect x="{track_x}" y="{row_y - 9}" width="{fill_w:.1f}" height="8" rx="4" fill="{color}" />'
+            f'<text x="906" y="{row_y}" text-anchor="end" fill="{t["text_muted"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">{pct:.1f}%</text>'
         )
 
     public_repos = telemetry.get("public_repos", 15)
-    deployed_apps = telemetry.get("deployed_apps", 3)
+    deployed_apps = telemetry.get("deployed_apps", 12)
     tests_count = escape(str(telemetry.get("tests_count", "133+")))
-    core_langs_count = len(sorted_langs)
+    core_langs_count = len(top_langs)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-label="Beenish Kashif Engineering Telemetry and Language Distribution">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="Beenish Kashif Engineering Telemetry and Language Distribution">
   <defs>
     <linearGradient id="tel-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg_start']}" />
-      <stop offset="100%" stop-color="{t['bg_mid']}" />
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="100%" stop-color="{t['canvas_b']}" />
     </linearGradient>
     <clipPath id="tel-clip-{theme_name}">
-      <rect x="0.5" y="0.5" width="959" height="249" rx="16" />
+      <rect x="0.5" y="0.5" width="959" height="287" rx="18" />
     </clipPath>
     <clipPath id="bar-clip-{theme_name}">
-      <rect x="{bar_x}" y="{bar_y}" width="{int(bar_width)}" height="{bar_height}" rx="7" />
+      <rect x="{bar_x}" y="{bar_y}" width="{int(bar_width)}" height="{bar_height}" rx="6" />
     </clipPath>
   </defs>
 
   <g clip-path="url(#tel-clip-{theme_name})">
-    <rect x="0" y="0" width="960" height="250" fill="url(#tel-bg-{theme_name})" />
+    <rect x="0" y="0" width="960" height="288" fill="url(#tel-bg-{theme_name})" />
 
-    <!-- Header -->
-    <text x="32" y="34" fill="{t['accent']}" font-family="{FONT_SANS}" font-size="12" font-weight="700" letter-spacing="1.1">ENGINEERING TELEMETRY &amp; LANGUAGE DISTRIBUTION</text>
+    <text x="32" y="34" fill="{t['violet']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.1">04 // LIVE ENGINEERING TELEMETRY &amp; LANGUAGE SPECTRUM</text>
     <text x="928" y="34" text-anchor="end" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="11">Auto-synced via GitHub Actions</text>
 
-    <!-- Left 2x2 Metric Tiles -->
-    <rect x="32" y="54" width="206" height="78" rx="12" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1" />
-    <text x="50" y="92" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="26" font-weight="800">{public_repos}</text>
-    <text x="50" y="116" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Public Repositories</text>
+    <!-- Left 2x2 KPI Bento Tiles -->
+    <rect x="32" y="54" width="206" height="96" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.1" />
+    <rect x="48" y="54" width="46" height="3" rx="1.5" fill="{t['cyan']}" />
+    <text x="50" y="100" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="28" font-weight="800">{public_repos}</text>
+    <text x="50" y="128" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Public Repositories</text>
 
-    <rect x="250" y="54" width="206" height="78" rx="12" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1" />
-    <text x="268" y="92" fill="{t['emerald']}" font-family="{FONT_SANS}" font-size="26" font-weight="800">{deployed_apps} Live</text>
-    <text x="268" y="116" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Cloud Web Deployments</text>
+    <rect x="250" y="54" width="206" height="96" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.1" />
+    <rect x="266" y="54" width="46" height="3" rx="1.5" fill="{t['emerald']}" />
+    <text x="268" y="100" fill="{t['emerald']}" font-family="{FONT_SANS}" font-size="28" font-weight="800">{deployed_apps} Live</text>
+    <text x="268" y="128" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Cloud Web Deployments</text>
 
-    <rect x="32" y="144" width="206" height="78" rx="12" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1" />
-    <text x="50" y="182" fill="{t['accent']}" font-family="{FONT_SANS}" font-size="26" font-weight="800">{tests_count}</text>
-    <text x="50" y="206" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Automated Tests (CI)</text>
+    <rect x="32" y="164" width="206" height="96" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.1" />
+    <rect x="48" y="164" width="46" height="3" rx="1.5" fill="{t['violet']}" />
+    <text x="50" y="210" fill="{t['violet']}" font-family="{FONT_SANS}" font-size="28" font-weight="800">{tests_count}</text>
+    <text x="50" y="238" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Automated Tests (CI)</text>
 
-    <rect x="250" y="144" width="206" height="78" rx="12" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1" />
-    <text x="268" y="182" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="26" font-weight="800">{core_langs_count} Core</text>
-    <text x="268" y="206" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Active Stack Languages</text>
+    <rect x="250" y="164" width="206" height="96" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.1" />
+    <rect x="266" y="164" width="46" height="3" rx="1.5" fill="{t['amber']}" />
+    <text x="268" y="210" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="28" font-weight="800">{core_langs_count} Core</text>
+    <text x="268" y="238" fill="{t['text_muted']}" font-family="{FONT_SANS}" font-size="12" font-weight="500">Primary Stack Languages</text>
 
-    <!-- Right Language Card -->
-    <rect x="492" y="54" width="436" height="168" rx="12" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.1" />
-    <text x="514" y="82" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700">Most-Used Languages Across Repositories</text>
+    <!-- Right Language Spectrum Card -->
+    <rect x="488" y="54" width="440" height="206" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.1" />
+    <rect x="510" y="54" width="64" height="3" rx="1.5" fill="{t['violet']}" />
+    <text x="510" y="81" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="14" font-weight="700">Language Distribution Across Repositories</text>
 
-    <rect x="{bar_x}" y="{bar_y}" width="{int(bar_width)}" height="{bar_height}" rx="7" fill="{t['track_bg']}" />
+    <rect x="{bar_x}" y="{bar_y}" width="{int(bar_width)}" height="{bar_height}" rx="6" fill="{t['track_bg']}" />
     <g clip-path="url(#bar-clip-{theme_name})">
       {"".join(segments_svg)}
     </g>
 
-    {"".join(legend_svg)}
+    {"".join(bars_svg)}
   </g>
 
-  <rect x="0.5" y="0.5" width="959" height="249" rx="16" fill="none" stroke="{t['border']}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="959" height="287" rx="18" fill="none" stroke="{t['border']}" stroke-width="1" />
+</svg>
+"""
+
+
+def render_footer_banner(theme_name: str, t: dict[str, str]) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 116" width="960" height="116" role="img" aria-label="Connect with Beenish Kashif">
+  <defs>
+    <linearGradient id="fb-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['canvas_a']}" />
+      <stop offset="50%" stop-color="{t['canvas_b']}" />
+      <stop offset="100%" stop-color="{t['canvas_c']}" />
+    </linearGradient>
+    <linearGradient id="fb-line-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['violet']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['violet']}" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="{t['cyan']}" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="fb-glow-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="{t['glow_violet_op']}" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="fb-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="959" height="115" rx="16" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fb-clip-{theme_name})">
+    <rect x="0" y="0" width="960" height="116" fill="url(#fb-bg-{theme_name})" />
+    <circle cx="480" cy="58" r="240" fill="url(#fb-glow-{theme_name})" />
+    <text x="480" y="50" text-anchor="middle" fill="{t['text_primary']}" font-family="{FONT_SANS}" font-size="20" font-weight="800">Let's build thoughtful, resilient software together.</text>
+    <text x="480" y="78" text-anchor="middle" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="0.9">BEENISH KASHIF  ·  FULL-STACK SOFTWARE DEVELOPER  ·  OPEN TO INTERNSHIPS &amp; COLLABORATION</text>
+  </g>
+
+  <rect x="140" y="0.5" width="680" height="1.5" fill="url(#fb-line-{theme_name})" />
+  <rect x="0.5" y="0.5" width="959" height="115" rx="16" fill="none" stroke="{t['border']}" stroke-width="1" />
 </svg>
 """
 
@@ -402,15 +826,54 @@ def main() -> None:
 
     outputs: dict[Path, str] = {}
     for theme_name, palette in THEMES.items():
-        outputs[assets_dir / f"hero-banner-{theme_name}.svg"] = render_hero_banner(theme_name, palette)
-        outputs[assets_dir / f"quietspace-architecture-{theme_name}.svg"] = render_architecture_diagram(theme_name, palette)
+        outputs[assets_dir / f"hero-studio-{theme_name}.svg"] = render_hero_studio(theme_name, palette, telemetry)
+        outputs[assets_dir / f"tech-bento-{theme_name}.svg"] = render_tech_bento(theme_name, palette)
+        outputs[assets_dir / f"flagship-quietspace-{theme_name}.svg"] = render_flagship_quietspace(theme_name, palette)
+        outputs[assets_dir / f"project-nordic-{theme_name}.svg"] = render_project_card(
+            theme_name,
+            palette,
+            card_id="nordic",
+            num="02",
+            status_label="LIVE TELEMETRY",
+            pulsing=True,
+            accent_key="teal",
+            soft_key="teal_soft",
+            title="Live Nordic Rail & Maritime",
+            subtitle="Real-time transport intelligence dashboard",
+            bullets=[
+                "Live train & vessel positions on Leaflet maps",
+                "Polling health & data freshness telemetry",
+                "Rail & maritime analytics via Recharts",
+            ],
+            pills=["React", "Vite", "Leaflet", "Recharts", "Digitraffic API"],
+        )
+        outputs[assets_dir / f"project-beancraft-{theme_name}.svg"] = render_project_card(
+            theme_name,
+            palette,
+            card_id="beancraft",
+            num="03",
+            status_label="LIVE DEPLOYMENT",
+            pulsing=False,
+            accent_key="amber",
+            soft_key="amber_soft",
+            title="BeanCraft Coffee",
+            subtitle="Editorial artisan brand & ordering website",
+            bullets=[
+                "Warm coffee-inspired editorial visual system",
+                "Responsive multi-page showcase & menu",
+                "Validated order workflow deployed on Vercel",
+            ],
+            pills=["HTML5", "CSS3", "JavaScript", "Responsive UI", "Vercel"],
+        )
+        outputs[assets_dir / f"project-audittrail-{theme_name}.svg"] = render_audittrail_strip(theme_name, palette)
         outputs[assets_dir / f"telemetry-{theme_name}.svg"] = render_telemetry_dashboard(theme_name, palette, telemetry)
+        outputs[assets_dir / f"footer-banner-{theme_name}.svg"] = render_footer_banner(theme_name, palette)
 
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
         ET.parse(path)
 
-    print(f"Generated and XML-validated {len(outputs)} SVG assets (telemetry source={telemetry['source']}).")
+    print(f"Generated and XML-validated {len(outputs)} Bento SVG assets (telemetry source={telemetry['source']}).")
 
 
 if __name__ == "__main__":

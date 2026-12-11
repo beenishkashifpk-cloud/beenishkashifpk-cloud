@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 264" width="470" height="264" role="img" aria-label="Live Nordic Rail &amp; Maritime">
+  <defs>
+    <linearGradient id="pc-bg-nordic-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F5F7FF" />
+    </linearGradient>
+    <radialGradient id="pc-glow-nordic-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="pc-clip-nordic-light">
+      <rect x="0.5" y="0.5" width="469" height="263" rx="16" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pc-pulse { animation: pulse 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#pc-clip-nordic-light)">
+    <rect x="0" y="0" width="470" height="264" fill="url(#pc-bg-nordic-light)" />
+    <circle cx="420" cy="30" r="170" fill="url(#pc-glow-nordic-light)" />
+    <rect x="26" y="0" width="76" height="3.5" rx="1.75" fill="#0D9488" />
+
+    <rect x="26" y="22" width="144" height="24" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="0.7" />
+    <circle class="pc-pulse" cx="41" cy="34" r="3.5" fill="#0D9488" />
+    <text x="52" y="38" fill="#0D9488" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.6">LIVE TELEMETRY</text>
+    <text x="444" y="38" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">#02</text>
+
+    <text x="26" y="76" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800">Live Nordic Rail &amp; Maritime</text>
+    <text x="26" y="100" fill="#0D9488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600">Real-time transport intelligence dashboard</text>
+
+    <line x1="26" y1="112" x2="444" y2="112" stroke="#E2E8F0" stroke-width="1" />
+    <circle cx="31" cy="130" r="2.5" fill="#0D9488" /><text x="42" y="134" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">Live train &amp; vessel positions on Leaflet maps</text><circle cx="31" cy="151" r="2.5" fill="#0D9488" /><text x="42" y="155" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">Polling health &amp; data freshness telemetry</text><circle cx="31" cy="172" r="2.5" fill="#0D9488" /><text x="42" y="176" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">Rail &amp; maritime analytics via Recharts</text>
+
+    <rect x="26" y="196" width="51" height="23" rx="11.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9" /><text x="51.5" y="211.4" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">React</text>
+    <rect x="83" y="196" width="46" height="23" rx="11.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9" /><text x="106.0" y="211.4" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">Vite</text>
+    <rect x="135" y="196" width="64" height="23" rx="11.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9" /><text x="167.0" y="211.4" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">Leaflet</text>
+    <rect x="205" y="196" width="70" height="23" rx="11.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9" /><text x="240.0" y="211.4" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">Recharts</text>
+    <rect x="281" y="196" width="115" height="23" rx="11.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9" /><text x="338.5" y="211.4" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">Digitraffic API</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="469" height="263" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1.1" />
+</svg>

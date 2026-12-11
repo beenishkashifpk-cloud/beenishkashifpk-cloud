@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="Flagship Case Study: QuietSpace Smart Workspace and Focus Platform">
+  <defs>
+    <linearGradient id="fq-bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B16" />
+      <stop offset="50%" stop-color="#0E162B" />
+      <stop offset="100%" stop-color="#14112C" />
+    </linearGradient>
+    <radialGradient id="fq-glow-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="fq-clip-dark">
+      <rect x="0.5" y="0.5" width="959" height="339" rx="18" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes streamFlow {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .fq-stream { animation: streamFlow 1.2s linear infinite; }
+    .fq-pulse { animation: pulse 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#fq-clip-dark)">
+    <rect x="0" y="0" width="960" height="340" fill="url(#fq-bg-dark)" />
+    <circle cx="820" cy="70" r="260" fill="url(#fq-glow-dark)" />
+    <rect x="32" y="0" width="110" height="3.5" rx="1.75" fill="#A78BFA" />
+
+    <!-- Header -->
+    <text x="32" y="32" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">02 // FLAGSHIP PRODUCTION CASE STUDY</text>
+    <rect x="652" y="14" width="276" height="26" rx="13" fill="#0F2E2A" stroke="#34D399" stroke-width="0.8" />
+    <circle class="fq-pulse" cx="669" cy="27" r="4" fill="#34D399" />
+    <text x="681" y="31" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">LIVE · quietspace-jet.vercel.app</text>
+
+    <text x="32" y="64" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800">QuietSpace — Calm Workspace &amp; Zero-Drift Focus Platform</text>
+    <text x="32" y="88" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Structured task horizons, PostgreSQL-anchored Pomodoro sessions, distraction tracking, recurring goals &amp; IANA analytics.</text>
+
+    <!-- Tier 1: Frontend -->
+    <rect x="32" y="110" width="256" height="124" rx="14" fill="#0E1629" stroke="#263454" stroke-width="1.2" />
+    <rect x="48" y="110" width="54" height="3" rx="1.5" fill="#38BDF8" />
+    <text x="48" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Frontend SPA · Vercel</text>
+    <text x="48" y="160" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">React 19 · TypeScript · Vite</text>
+    <text x="48" y="180" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Tailwind CSS · TanStack Query</text>
+    <rect x="48" y="196" width="212" height="24" rx="6" fill="#122B40" />
+    <text x="58" y="212" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">Enforced CSP · 66 Vitest Tests</text>
+
+    <!-- Animated Stream 1 -->
+    <text x="320" y="156" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">/api/* Proxy</text>
+    <line class="fq-stream" x1="292" y1="172" x2="342" y2="172" stroke="#A78BFA" stroke-width="2.2" stroke-dasharray="6 5" />
+    <polygon points="348,172 339,167 339,177" fill="#A78BFA" />
+    <text x="320" y="191" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">HttpOnly + CSRF</text>
+
+    <!-- Tier 2: Backend -->
+    <rect x="352" y="110" width="256" height="124" rx="14" fill="#0E1629" stroke="#263454" stroke-width="1.2" />
+    <rect x="368" y="110" width="54" height="3" rx="1.5" fill="#A78BFA" />
+    <text x="368" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Serverless API · Python 3.13</text>
+    <text x="368" y="160" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">FastAPI · SQLAlchemy · Pydantic</text>
+    <text x="368" y="180" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">HMAC-SHA256 Atomic Rate Limit</text>
+    <rect x="368" y="196" width="224" height="24" rx="6" fill="#221B42" />
+    <text x="378" y="212" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">Zero-Drift · 67 Pytest Tests</text>
+
+    <!-- Animated Stream 2 -->
+    <text x="640" y="156" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">TLS SQL</text>
+    <line class="fq-stream" x1="612" y1="172" x2="662" y2="172" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6 5" />
+    <polygon points="668,172 659,167 659,177" fill="#34D399" />
+    <text x="640" y="191" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">Alembic Guard</text>
+
+    <!-- Tier 3: Database -->
+    <rect x="672" y="110" width="256" height="124" rx="14" fill="#0E1629" stroke="#263454" stroke-width="1.2" />
+    <rect x="688" y="110" width="54" height="3" rx="1.5" fill="#34D399" />
+    <text x="688" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Neon PostgreSQL 16</text>
+    <text x="688" y="160" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Users · Sessions · Tasks · Goals</text>
+    <text x="688" y="180" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Focus &amp; IANA Timezone Analytics</text>
+    <rect x="688" y="196" width="224" height="24" rx="6" fill="#0F2E2A" />
+    <text x="698" y="212" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">PITR · Preview Branch Isolation</text>
+
+    <!-- Footer Capsules -->
+    <line x1="32" y1="248" x2="928" y2="248" stroke="#1E2B48" stroke-width="1" />
+    <rect x="32" y="260" width="169" height="24" rx="12.0" fill="#15203B" stroke="#2B3D66" stroke-width="0.9" /><text x="116.5" y="276.1" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">Zero-Drift Server Timer</text>
+    <rect x="209" y="260" width="214" height="24" rx="12.0" fill="#15203B" stroke="#2B3D66" stroke-width="0.9" /><text x="316.0" y="276.1" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">HttpOnly + CSRF + Origin Guard</text>
+    <rect x="431" y="260" width="162" height="24" rx="12.0" fill="#15203B" stroke="#2B3D66" stroke-width="0.9" /><text x="512.0" y="276.1" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">HMAC-SHA256 Rate Limit</text>
+    <rect x="601" y="260" width="143" height="24" rx="12.0" fill="#15203B" stroke="#2B3D66" stroke-width="0.9" /><text x="672.5" y="276.1" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">Enforced CSP Header</text>
+    <rect x="752" y="260" width="136" height="24" rx="12.0" fill="#15203B" stroke="#2B3D66" stroke-width="0.9" /><text x="820.0" y="276.1" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">Explore Live App ↗</text>
+    <text x="32" y="316" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">CI/CD VERIFIED: Ruff Lint · Alembic Check · 67 Pytest · 66 Vitest · TypeScript Production Build</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="339" rx="18" fill="none" stroke="#263454" stroke-width="1" />
+</svg>
